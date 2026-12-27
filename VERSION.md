@@ -51,3 +51,4 @@
 * 3.0.5 - Security patch: Node.js 22.23.4 and dependency updates.  2026-10-24
 * 3.0.6 - Monthly Render PostgreSQL 18.6 refresh and reseed.  2026-10-24
 * 3.0.7 - November Render refresh release; correct production PostgreSQL banner to 18.7.  2026-11-28
+* 3.0.8 - December Render PostgreSQL 18.7 refresh and merged cross-spawn and semver dependency updates.  2026-12-27
