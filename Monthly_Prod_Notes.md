@@ -1,7 +1,7 @@
 # We Love Movies
 
 ## Monthly Render DB Refresh Runbook
-Last updated: 2026-11-28
+Last updated: 2026-12-27 (UTC)
 
 ### Scope
 This runbook covers the monthly production refresh when Render free-tier Postgres is recreated, then migrations/seeds are reapplied, and both services are redeployed.
@@ -30,7 +30,7 @@ This runbook covers the monthly production refresh when Render free-tier Postgre
 ### Services
 - Front-end: [kernel528-welovemovies-frontend](https://kernel528-welovemovies-dashboard.onrender.com/)
 - Back-end: [kernel528-WeLoveMovies-back-end](https://dashboard.render.com/web/srv-cu60jl56l47c73btmg3g)
-- Database: [kernel528-welovemovies-pg18](https://dashboard.render.com/d/dpg-dc5i964ipgvc73cfloe0-a)
+- Database: [kernel528-welovemovies-pg18](https://dashboard.render.com/d/dpg-dcoa6h5ckfvc7382omqg-a)
 
 ## Quick Monthly Refresh Checklist
 
@@ -202,3 +202,32 @@ activation instructions.
   Recovery baseline: retain the above application commits and replacement DB.
   The deleted October DB cannot be used for rollback; database recovery requires
   recreating and reseeding if the replacement is unavailable.
+
+- December 2026 (2026-12-27 UTC): PostgreSQL 18.7 replacement
+  `dpg-dcoa6h5ckfvc7382omqg-a` created in Ohio on the free plan in the
+  WeLoveMovies project; expires `2027-01-26T05:33:56Z`.
+  Exact server build verified by SQL: `18.7-1.pgdg12+5` (Debian).
+  Jedi development PostgreSQL 18.7 was reseeded first: 5 completed migrations,
+  0 pending, 6 seed files; backend tests passed 19/19.
+  Both production services were suspended before deleting November database
+  `dpg-dc5i964ipgvc73cfloe0-a`, with explicit approval to use migrations and
+  seeds for recovery rather than retain a database backup.
+  Production initialized with 5 migrations and 6 seed files. Counts verified:
+  16 movies, 3 theaters, 112 reviews, 7 critics, and 48 movie-theater links.
+  Pan's Labyrinth, Spirited Away, and Up seeded poster URLs validated.
+  Local `.env` and Render backend `PRODUCTION_DATABASE_URL` updated and verified
+  without exposing credentials. User confirmed saving encrypted credentials.
+  Both applications remain version `3.0.7`.
+  Backend commit `f61de700da5d41bbf4833b52266ecc4e75425fd4`, deployment
+  `dep-dcoac46k1f9s73b44440`, live at `2026-12-27T05:46:20Z` after resume
+  and an explicit cache-cleared deploy.
+  Frontend commit `7376525b8532a1dcdca6aef05be871d1ac275d42`, deployment
+  `dep-dcoaclt9fdbs73855do0`, live at `2026-12-27T05:47:18Z`; resume
+  automatically triggered this deployment.
+  Production API and poster smoke checks passed. Frontend root and `/movies`
+  returned HTTP 200 with the app entry point. User confirmed movies, theaters,
+  reviews, and posters load in the browser. The reviewed post-deploy backend
+  log window contained no database errors or 5xx responses.
+  Recovery baseline: the above application commits and replacement database.
+  The deleted November database is unavailable for rollback; if the replacement
+  is lost, recreate and reseed using the established recovery procedure.
