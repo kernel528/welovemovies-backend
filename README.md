@@ -5,7 +5,7 @@ This repository contains the source code for the We Love Movies Capstone to the 
 
 ## Current Baseline
 
-- Latest release: `3.0.7` (2026-11-28).
+- Latest release: `3.0.8` (2026-12-27).
 - Security status: Node.js `22.23.4`; `npm audit` reports zero vulnerabilities
   after the 2026-10-24 remediation.
 - CI/CD status: Docker validation, development image publishing, tagged release
