@@ -52,3 +52,4 @@
 * 3.0.6 - Monthly Render PostgreSQL 18.6 refresh and reseed.  2026-10-24
 * 3.0.7 - November Render refresh release; correct production PostgreSQL banner to 18.7.  2026-11-28
 * 3.0.8 - December Render PostgreSQL 18.7 refresh and merged cross-spawn and semver dependency updates.  2026-12-27
+* 3.0.9 - Patch the qs override from 6.16.0 to 6.16.1. eplace sqlite3 with development-only better-sqlite3 13.2.0 and switch Knex's in-memory test adapter. Exclude SQLite from the production runtime image. 2026-12-27

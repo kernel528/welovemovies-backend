@@ -20,7 +20,7 @@ FROM test AS runtime-dependencies
 
 RUN npm prune --omit=dev
 
-FROM node:22.23.4-bookworm-slim AS runtime
+FROM node:22.23.4-bookworm-slim AS runtime-base
 
 WORKDIR /app
 
@@ -43,3 +43,11 @@ USER node
 EXPOSE 5001
 
 CMD ["node", "src/server.js"]
+
+# Exercise the production filesystem with only the test driver added.
+# This image is for smoke validation and must not be published as production.
+FROM runtime-base AS smoke
+COPY --from=dependencies /app/node_modules/better-sqlite3 ./node_modules/better-sqlite3
+
+# Keep the default build target production-only.
+FROM runtime-base AS runtime

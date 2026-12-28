@@ -5,7 +5,9 @@ This repository contains the source code for the We Love Movies Capstone to the 
 
 ## Current Baseline
 
-- Latest release: `3.0.8` (2026-12-27).
+- Latest release: `3.0.9` (2026-12-27).
+- Security status: Node.js `22.23.4`; December dependency remediation patches
+  `qs` and removes the vulnerable `sqlite3`/`node-gyp`/`tar` dependency chain.
 - Security status: Node.js `22.23.4`; `npm audit` reports zero vulnerabilities
   after the 2026-10-24 remediation.
 - CI/CD status: Docker validation, development image publishing, tagged release
@@ -55,10 +57,15 @@ current development dataset.
 ## Docker And CI
 
 Build and test the application in Docker with `npm run docker:test`. This runs
-the Jest/Supertest suite with the in-memory SQLite test database and requires no
-database credentials. Build the runtime image with `npm run docker:build`, run
-it locally with `npm run docker:run`, or build and smoke-test it with
-`npm run docker:smoke`. Run `npm run test:coverage` to enforce the backend
+the Jest/Supertest suite with the in-memory SQLite test database (`better-sqlite3`,
+a development-only dependency) and requires no database credentials.
+Build the PostgreSQL-only production image with `npm run docker:build`.
+For credential-free local startup, first run `npm run docker:build-smoke`, then
+`npm run docker:run`. The `smoke` Docker target extends the production filesystem
+with only the SQLite test driver; CI never publishes this target.
+`npm run docker:smoke` builds both targets and tests the smoke image on port 5002
+(`SMOKE_PORT` overrides it). `SMOKE_IMAGE` and `SMOKE_CONTAINER` can isolate
+concurrent local validations. Run `npm run test:coverage` to enforce the backend
 coverage baseline.
 
 Drone runs Docker-based validation for pull requests targeting `dev` and

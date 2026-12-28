@@ -1,8 +1,9 @@
 const { execFileSync } = require("child_process");
 
-const containerName = "welovemovies-backend-smoke";
-const image = "kernel528/welovemovies-backend:local";
-const baseUrl = "http://localhost:5001/";
+const containerName = process.env.SMOKE_CONTAINER || "welovemovies-backend-smoke";
+const image = process.env.SMOKE_IMAGE || "kernel528/welovemovies-backend:smoke";
+const port = process.env.SMOKE_PORT || "5002";
+const baseUrl = `http://localhost:${port}/`;
 const attempts = 15;
 
 function runDocker(args, ignoreFailure = false) {
@@ -25,7 +26,7 @@ async function smokeTest() {
       "--name",
       containerName,
       "--publish",
-      "5001:5001",
+      `${port}:5001`,
       "--env",
       "NODE_ENV=test",
       image,

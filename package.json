@@ -1,14 +1,15 @@
 {
   "name": "project-movie-back-end",
-  "version": "3.0.8",
+  "version": "3.0.9",
   "description": "zid-be-project-movie-01-qualified",
   "main": "src/app.js",
   "scripts": {
     "docker:build": "docker build --target runtime --tag kernel528/welovemovies-backend:local .",
-    "docker:run": "docker run --rm --name welovemovies-backend --publish 5001:5001 --env NODE_ENV=test kernel528/welovemovies-backend:local",
+    "docker:run": "docker run --rm --name welovemovies-backend --publish 5001:5001 --env NODE_ENV=test kernel528/welovemovies-backend:smoke",
     "docker:stop": "docker rm --force welovemovies-backend",
     "docker:test": "docker build --target test .",
-    "docker:smoke": "npm run docker:build && node scripts/smoke-local-image.js",
+    "docker:build-smoke": "docker build --target smoke --tag kernel528/welovemovies-backend:smoke .",
+    "docker:smoke": "npm run docker:build && npm run docker:build-smoke && node scripts/smoke-local-image.js",
     "knex": "knex",
     "migrate": "knex migrate:latest",
     "release:bump": "node scripts/release-bump.js",
@@ -38,10 +39,10 @@
     "knex": "2.4.0",
     "morgan": "^1.12.1",
     "nvm": "^0.0.4",
-    "pg": "^8.4.2",
-    "sqlite3": "^6.0.1"
+    "pg": "^8.4.2"
   },
   "devDependencies": {
+    "better-sqlite3": "13.2.0",
     "braces": "^3.0.3",
     "jest": "^29.7.0",
     "nodemon": "^3.1.9",
@@ -51,7 +52,7 @@
     "@babel/core": "7.29.6",
     "brace-expansion": "1.1.21",
     "js-yaml": "3.15.2",
-    "qs": "6.16.0"
+    "qs": "6.16.1"
   },
   "jest": {
     "coverageThreshold": {
