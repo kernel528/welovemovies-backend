@@ -48,7 +48,8 @@ steps:
       event:
         - pull_request
     commands:
-      - docker run --detach --name welovemovies-backend-validation-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:ci-${DRONE_COMMIT:0:8}-${DRONE_BUILD_NUMBER}
+      - docker build --target smoke --tag welovemovies-backend:ci-${DRONE_COMMIT:0:8}-${DRONE_BUILD_NUMBER}-smoke .
+      - docker run --detach --name welovemovies-backend-validation-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:ci-${DRONE_COMMIT:0:8}-${DRONE_BUILD_NUMBER}-smoke
       - |
         for _ in $(seq 1 15); do
           if docker run --rm --network container:welovemovies-backend-validation-${DRONE_BUILD_NUMBER} curlimages/curl:8.7.1 --fail http://localhost:5001/; then
@@ -109,7 +110,8 @@ steps:
       branch:
         - dev
     commands:
-      - docker run --detach --name welovemovies-backend-development-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:dev-${DRONE_COMMIT:0:8}-drone-build-${DRONE_BUILD_NUMBER}
+      - docker build --target smoke --tag welovemovies-backend:dev-${DRONE_COMMIT:0:8}-drone-build-${DRONE_BUILD_NUMBER}-smoke .
+      - docker run --detach --name welovemovies-backend-development-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:dev-${DRONE_COMMIT:0:8}-drone-build-${DRONE_BUILD_NUMBER}-smoke
       - |
         for _ in $(seq 1 15); do
           if docker run --rm --network container:welovemovies-backend-development-${DRONE_BUILD_NUMBER} curlimages/curl:8.7.1 --fail http://localhost:5001/; then
@@ -197,7 +199,8 @@ steps:
       event:
         - tag
     commands:
-      - "docker run --detach --name welovemovies-backend-release-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:${DRONE_TAG}"
+      - "docker build --target smoke --tag welovemovies-backend:${DRONE_TAG}-smoke ."
+      - "docker run --detach --name welovemovies-backend-release-${DRONE_BUILD_NUMBER} --env NODE_ENV=test welovemovies-backend:${DRONE_TAG}-smoke"
       - |
         for _ in $(seq 1 15); do
           if docker run --rm --network container:welovemovies-backend-release-${DRONE_BUILD_NUMBER} curlimages/curl:8.7.1 --fail http://localhost:5001/; then
